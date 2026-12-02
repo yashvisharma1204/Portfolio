@@ -348,3 +348,76 @@ html {
   /* Active state */
   background-size: 100% 100%;
 }
+
+/* "Research Agent" link: bold text with a tiny animated knowledge graph
+   (edges drawing between nodes, nodes lighting up, a signal moving through). */
+.agent-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  font-weight: 700;
+  color: #111827;
+  text-decoration: underline;
+  text-decoration-color: rgba(139, 92, 246, 0.45);
+  text-underline-offset: 4px;
+}
+.dark .agent-link { color: #f5f5f5; }
+.agent-link:hover { text-decoration-color: #8b5cf6; }
+.kg-glyph { width: 1.9em; height: 1.15em; overflow: visible; }
+.kg-edge {
+  stroke-width: 0.9;
+  stroke-linecap: round;
+  stroke-dasharray: 12;
+  stroke-dashoffset: 12;
+  opacity: 0.55;
+  animation: kg-draw 3.2s ease-in-out infinite;
+}
+.kg-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kg-node 3.2s ease-in-out infinite;
+}
+.kg-signal { fill: #ffffff; stroke: #8b5cf6; stroke-width: 0.5; filter: drop-shadow(0 0 1.5px #ec4899); }
+.agent-link:hover .kg-edge,
+.agent-link:hover .kg-node { animation-duration: 1.4s; }
+@keyframes kg-draw {
+  0% { stroke-dashoffset: 12; }
+  40%, 70% { stroke-dashoffset: 0; opacity: 0.8; }
+  100% { stroke-dashoffset: -12; opacity: 0.4; }
+}
+@keyframes kg-node {
+  0%, 100% { opacity: 0.55; transform: scale(0.85); }
+  45% { opacity: 1; transform: scale(1.2); filter: drop-shadow(0 0 2px currentColor); }
+}
+
+/* Blinking green "online" dot (used on "Open to"). */
+.status-dot {
+  position: relative;
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: #22c55e;
+  box-shadow: 0 0 6px 1px rgba(34, 197, 94, 0.7);
+  animation: status-blink 1.6s ease-in-out infinite;
+}
+.status-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #22c55e;
+  animation: status-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes status-blink {
+  0%, 100% { opacity: 1; box-shadow: 0 0 8px 2px rgba(34, 197, 94, 0.75); }
+  50% { opacity: 0.55; box-shadow: 0 0 2px 0 rgba(34, 197, 94, 0.3); }
+}
+@keyframes status-ping {
+  75%, 100% { transform: scale(2.6); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kg-edge, .kg-node, .status-dot, .status-dot::after { animation: none; }
+  .kg-edge { stroke-dashoffset: 0; }
+}

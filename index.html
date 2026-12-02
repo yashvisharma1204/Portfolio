@@ -11,8 +11,8 @@
       content="Yashvi Sharma — final year CS student (AI & Data Engineering) at LPU and SDE intern at Nielsen. Machine learning, NLP, backend systems, and agentic AI. Open to research fellowships & ML collaboration."
     />
     <meta name="author" content="Yashvi Sharma" />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
     <link rel="canonical" href="https://yashvisharma1204.github.io/portfolio/" />
 
     <!-- Favicons -->
@@ -40,13 +40,13 @@
     <meta name="twitter:image" content="https://yashvisharma1204.github.io/portfolio/idk.jpg" />
 
     <script>
+      // The site always uses light mode. Clear the old toggle's stored choice
+      // and make sure no "dark" class is applied.
       (function () {
         try {
-          var t = localStorage.getItem('theme');
-          if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark');
-          }
+          localStorage.removeItem('theme');
         } catch (e) {}
+        document.documentElement.classList.remove('dark');
       })();
     </script>
   </head>
@@ -55,3 +55,4 @@
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
+

@@ -5,24 +5,15 @@ import {
     Github,
     Linkedin,
     Bot,
-    Brain,
-    Package,
-    Cpu,
     GitFork,
     Heart,
-    Microscope,
-    TrendingUp,
-    GitPullRequest,
-    Tv,
-    Rabbit,
-    Puzzle,
-    BookOpen,
     FileText,
     FileDown,
 } from 'lucide-react';
 import ContributionHeatmap from './ContributionHeatmap';
-import ThemeToggle from './ThemeToggle';
 import CopyEmail from './CopyEmail';
+import KoiPond from './KoiPond';
+import ResearchAgentLink from './ResearchAgentLink';
 import { motion, useReducedMotion } from 'framer-motion';
 
 // Pre-bind the motion element so it's referenced as a value (lint-friendly).
@@ -31,8 +22,7 @@ const MotionSection = motion.section;
 // Shared class fragments for consistent light/dark rhythm.
 const PILL =
     'inline-flex items-center gap-1.5 rounded-full bg-gray-100 px-3 py-1.5 text-sm text-gray-800 transition-colors hover:bg-gray-200 dark:bg-neutral-800 dark:text-neutral-200 dark:hover:bg-neutral-700';
-const CARD =
-    'h-full rounded-xl border border-gray-200 p-4 transition-colors hover:border-gray-400 dark:border-neutral-700 dark:hover:border-neutral-500';
+const STRONG = 'font-semibold text-gray-900 dark:text-neutral-100';
 const BODY = 'text-[15px] leading-relaxed text-gray-700 dark:text-neutral-300';
 const LINK =
     'text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900 dark:text-neutral-100 dark:decoration-neutral-600 dark:hover:decoration-neutral-200';
@@ -68,44 +58,6 @@ const SectionLabel = ({ children, id }) => (
     </h2>
 );
 
-const StatusTag = ({ tone, children }) => {
-    const tones = {
-        active: 'bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300',
-        sold: 'bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-300',
-        archived: 'bg-gray-100 text-gray-500 dark:bg-neutral-800 dark:text-neutral-400',
-    };
-    return (
-        <span className={`rounded-md px-2 py-0.5 text-xs font-medium ${tones[tone] || tones.archived}`}>
-            {children}
-        </span>
-    );
-};
-
-const ProjectCard = ({ icon: Icon, title, status, tone, href, children }) => {
-    const inner = (
-        <div className={CARD}>
-            <div className="flex items-center gap-2">
-                <Icon className="h-4 w-4 text-gray-800 dark:text-neutral-200" strokeWidth={1.75} />
-                <h3 className="text-base font-semibold text-gray-900 dark:text-neutral-100">{title}</h3>
-                {status ? <StatusTag tone={tone}>{status}</StatusTag> : null}
-            </div>
-            <p className="mt-3 text-sm leading-relaxed text-gray-600 dark:text-neutral-400">{children}</p>
-        </div>
-    );
-    return href ? (
-        <a
-            href={href}
-            target="_blank"
-            rel="noreferrer"
-            className="block rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-500"
-        >
-            {inner}
-        </a>
-    ) : (
-        inner
-    );
-};
-
 const openSourceContributions = [
     {
         org: 'Checkstyle',
@@ -134,6 +86,14 @@ const openSourceContributions = [
         devicon: 'scikitlearn-original',
         avatar: 'https://github.com/probabl-ai.png',
         items: [
+            {
+                id: '#3331',
+                kind: 'PR',
+                state: 'merged',
+                featured: true,
+                title: 'feat(checks): Detect data leakage from duplicate train/test rows (SKD017)',
+                href: 'https://github.com/probabl-ai/skore/pull/3331',
+            },
             {
                 id: '#3229',
                 kind: 'PR',
@@ -186,28 +146,16 @@ const techStack = [
     { devicon: 'python-plain', label: 'Python' },
     { devicon: 'java-plain', label: 'Java' },
     { devicon: 'spring-plain', label: 'Spring Boot' },
+    { devicon: 'mysql-original', label: 'MySql'},
+    { devicon: 'mongodb-plain', label: 'MongoDB'},
     { lucide: Bot, label: 'Agentic AI' },
     { devicon: 'pytorch-original', label: 'PyTorch' },
-    { devicon: 'scikitlearn-original', label: 'scikit-learn' },
-    { devicon: 'amazonwebservices-original', label: 'AWS' },
+    { devicon: 'tensorflow-original', label: 'Tensorflow' },
+    { devicon: 'scikitlearn-plain', label: 'scikit-learn' },
+    { devicon: 'amazonwebservices-plain', label: 'AWS' },
     { devicon: 'tailwindcss-original', label: 'Tailwind' },
+    { devicon: 'azure-plain', label: 'Azure'}
 ];
-
-const interests = [
-    { icon: Brain, label: 'deep learning' },
-    { icon: Microscope, label: 'interpretability' },
-    { icon: TrendingUp, label: 'optimization' },
-    { icon: GitPullRequest, label: 'open source' },
-];
-
-const outsideTech = [
-    { icon: Tv, label: 'binge watching' },
-    { icon: Rabbit, label: 'research rabbit holes' },
-    { icon: Puzzle, label: 'strategy games' },
-];
-
-// Update this as you watch things (or wire to Trakt/Letterboxd later).
-const currentlyWatching = 'Dark (S3)';
 
 const BLOG_URL = 'https://yashvisharma1204.github.io/neural.y/';
 
@@ -216,18 +164,24 @@ const experience = [
         period: 'Feb 2026 — Present',
         role: 'SDE Intern',
         org: 'Nielsen',
+        logo: 'logos/nielsen.png',
+        href: 'https://www.nielsen.com',
         detail: 'Full-stack engineering in Java, Spring Boot and Angular for Enablement and Audience Measurement Team.',
     },
     {
         period: 'June 2025 — Aug 2025',
         role: 'Data Science Intern',
         org: 'Futurense Technologies',
+        logo: 'logos/futurense.svg',
+        href: 'https://www.futurense.com',
         detail: 'ML, Power BI & AWS on real-world datasets.',
     },
     {
         period: 'June 2024 - Aug 2024',
         role: 'Software Engineering Fellow',
         org: 'Headstarter AI',
+        logo: 'logos/headstarter.png',
+        href: 'https://headstarter.co',
         detail: 'Built Pantry Insight & Resume Builder during the fellowship.',
     },
 ];
@@ -257,35 +211,18 @@ const About = () => {
                 Skip to content
             </a>
 
-            {/* Top bar */}
-            <header className="mx-auto flex max-w-4xl items-center justify-between px-6 py-8">
-                <span className="text-lg font-bold tracking-tight">
-                    <span className="text-gray-400 dark:text-neutral-500">//</span> YS
-                </span>
-                <div className="flex items-center gap-2">
-                    <a
-                        href={BLOG_URL}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 px-3 py-1.5 text-sm font-medium text-gray-800 transition-colors hover:bg-gray-50 dark:border-neutral-700 dark:text-neutral-200 dark:hover:bg-neutral-800"
-                    >
-                        <BookOpen className="h-4 w-4" strokeWidth={1.75} />
-                        neural.y
-                    </a>
-                    <ThemeToggle />
-                </div>
-            </header>
-
-            <main id="main" className="mx-auto max-w-4xl px-6 pb-24">
+            <main id="main" className="mx-auto max-w-4xl px-6 pt-10 pb-24">
                 {/* Hero */}
                 <section aria-labelledby="hero-name">
-                    <img
+                    <KoiPond className="mb-8 rounded-xl" />
+                    <div className="flex items-center gap-4">
+                    {/* <img
                         src="idk.jpg"
                         alt="Portrait of Yashvi Sharma"
-                        className="h-16 w-16 rounded-full object-cover"
-                    />
+                        className="h-14 w-14 shrink-0 rounded-full object-cover"
+                    /> */}
 
-                    <h1 id="hero-name" className="mt-6 text-2xl font-bold">
+                    <h1 id="hero-name" className="text-2xl font-bold">
                         Hey, I&rsquo;m{' '}
                         <a
                             href="https://linkedin.com/in/yashvisharma1204"
@@ -297,30 +234,33 @@ const About = () => {
                         </a>
                         !
                     </h1>
+                    </div>
 
-                    <div className={`mt-4 space-y-1.5 ${BODY}`}>
-                        <p>Final year B.Tech CSE (AI &amp; Data Engineering) student at LPU 🇮🇳</p>
+                    <div className={`mt-5 space-y-4 ${BODY}`}>
+                        {/* Who I am & what I like */}
                         <p>
-                            SDE Intern <span className="text-gray-900 dark:text-neutral-100">@ Nielsen</span> ·
-                            Ex-Data Science Intern{' '}
-                            <span className="text-gray-900 dark:text-neutral-100">@ Futurense Technologies</span>
+                            I am 22 years old, final year <strong className={STRONG}>B.Tech CSE </strong>{' '}
+                            student from Delhi, India <strong className={STRONG}>LPU</strong> 🇮🇳 .
+                            <br></br>
+                            I am currently a {' '}
+                            <strong className={STRONG}>SDE Intern @ Nielsen</strong>, where I build full-stack features
+                            in Java, Spring Boot, Typescript and Angular. 
                         </p>
+                        {/* What I do: research & writing */}
                         <p>
-                            Currently exploring{' '}
-                            <span className="inline-flex items-center gap-1 rounded-md bg-gray-100 px-1.5 py-0.5 align-middle dark:bg-neutral-800">
-                                <DevIcon name="pytorch-original" className="text-[13px]" />
-                                Machine Learning
-                            </span>
-                            , NLP, backend systems &amp; scalable design, and{' '}
-                            <span className="inline-flex items-center gap-1 rounded-md bg-gray-100 px-1.5 py-0.5 align-middle dark:bg-neutral-800">
-                                <Bot className="h-3.5 w-3.5 text-gray-600 dark:text-neutral-300" strokeWidth={1.75} />
-                                Agentic AI
-                            </span>
-                            .
+                            I like understanding what happens underneath a model, so I{' '}
+                            <strong className={STRONG}>implement papers from scratch</strong>, fine tune, compress and optimize
+                            models, and write up what I learn on{' '}
+                            <a href={BLOG_URL} target="_blank" rel="noreferrer" className={LINK}>
+                                neural.y
+                            </a>
+                            , from paper breakdowns to experiments.
                         </p>
+                        {/* What I'm building */}
                         <p>
-                            Looking for research fellowships &amp; mentorships where I can contribute to
-                            meaningful ML work and grow as a researcher.
+                            Right now I&rsquo;m building <ResearchAgentLink />, a{' '}
+                            <strong className={STRONG}>self-evolving agent</strong> that reads papers, connects them
+                            into a knowledge graph, and keeps learning. 
                         </p>
                     </div>
 
@@ -361,7 +301,7 @@ const About = () => {
 
                     <div className="mt-5 flex flex-wrap items-center gap-2 text-sm">
                         <span className="inline-flex items-center gap-1.5 rounded-full bg-green-100 px-2.5 py-1 text-xs font-medium text-green-700 dark:bg-green-900/40 dark:text-green-300">
-                            <span className="inline-block h-2 w-2 rounded-full bg-green-500" aria-hidden="true" />
+                            <span className="status-dot" aria-hidden="true" />
                             Open to
                         </span>
                         <span className="text-gray-600 dark:text-neutral-400">
@@ -369,68 +309,7 @@ const About = () => {
                         </span>
                     </div>
 
-                    {/* Interests + Outside tech pills */}
-                    <div className="mt-8 space-y-4">
-                        <div>
-                            <SectionLabel>Interests</SectionLabel>
-                            <ul className="mt-2 flex flex-wrap gap-2">
-                                {interests.map((it) => (
-                                    <li key={it.label}>
-                                        <IconPill>
-                                            <it.icon
-                                                className="h-3.5 w-3.5 text-gray-500 dark:text-neutral-400"
-                                                strokeWidth={1.75}
-                                                aria-hidden="true"
-                                            />
-                                            {it.label}
-                                        </IconPill>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                        <div>
-                            <SectionLabel>Outside Tech</SectionLabel>
-                            <ul className="mt-2 flex flex-wrap gap-2">
-                                {outsideTech.map((it) => (
-                                    <li key={it.label}>
-                                        <IconPill>
-                                            <it.icon
-                                                className="h-3.5 w-3.5 text-gray-500 dark:text-neutral-400"
-                                                strokeWidth={1.75}
-                                                aria-hidden="true"
-                                            />
-                                            {it.label}
-                                        </IconPill>
-                                    </li>
-                                ))}
-                            </ul>
-                            <p className="mt-2 flex items-center gap-1.5 text-xs text-gray-500 dark:text-neutral-400">
-                                <Tv className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-                                Currently watching:{' '}
-                                <span className="text-gray-700 dark:text-neutral-300">{currentlyWatching}</span>
-                            </p>
-                        </div>
-                    </div>
                 </section>
-
-                {/* Experience */}
-                <Reveal className="mt-16">
-                    <SectionLabel>Experience</SectionLabel>
-                    <ol className="mt-4 border-l border-gray-200 dark:border-neutral-800">
-                        {experience.map((e) => (
-                            <li key={`${e.org}-${e.role}`} className="relative pl-6 pb-6 last:pb-0">
-                                <span className="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full bg-gray-900 dark:bg-neutral-100" />
-                                <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-gray-400 dark:text-neutral-500">
-                                    {e.period}
-                                </p>
-                                <p className="mt-0.5 text-sm font-semibold text-gray-900 dark:text-neutral-100">
-                                    {e.role} · <span className="text-gray-700 dark:text-neutral-300">{e.org}</span>
-                                </p>
-                                <p className="mt-0.5 text-sm text-gray-600 dark:text-neutral-400">{e.detail}</p>
-                            </li>
-                        ))}
-                    </ol>
-                </Reveal>
 
                 {/* Tech Stack */}
                 <Reveal className="mt-16">
@@ -456,76 +335,31 @@ const About = () => {
                     </ul>
                 </Reveal>
 
-                {/* Projects */}
+                {/* Experience */}
                 <Reveal className="mt-16">
-                    <SectionLabel>Projects</SectionLabel>
-                    <p className={`mt-3 ${BODY}`}>A selection of things I&rsquo;ve built, both past and ongoing:</p>
-                    <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                        <ProjectCard icon={Bot} title="Research Agent" status="Active" tone="active" href="https://github.com/yashvisharma1204/research-agent">
-                            A self-evolving research agent — a knowledge graph that reads and learns while you sleep.
-                        </ProjectCard>
-                        <ProjectCard icon={Brain} title="neural.y" status="Active" tone="active" href="https://github.com/yashvisharma1204/neural.y">
-                            Neural networks research — building and studying architectures from scratch.
-                        </ProjectCard>
-                        <ProjectCard icon={Cpu} title="JobSyncPro" status="Shipped" tone="sold" href="https://github.com/yashvisharma1204/JobSyncPro">
-                            Hybrid job-matching engine (70% AI semantic + 30% keyword) with 90% alignment accuracy.
-                        </ProjectCard>
-                        <ProjectCard icon={Cpu} title="Fraud Detection" status="Shipped" tone="sold" href="https://github.com/yashvisharma1204/financial_fraud_detection">
-                            Scalable fraud detection on Apache Spark + AWS EMR for distributed ML inference.
-                        </ProjectCard>
-                        <ProjectCard icon={Package} title="Pantry Insight" status="Shipped" tone="sold" href="https://github.com/yashvisharma1204/PantryInsight">
-                            Smart inventory manager tracking stock, expiry dates &amp; shopping lists.
-                        </ProjectCard>
-                        <ProjectCard icon={Bot} title="Medical Assistant" status="Shipped" tone="sold" href="https://github.com/yashvisharma1204/Medical_assitance_system_OpenAIapi">
-                            LangChain + OpenAI system predicting conditions and suggesting remedies from symptoms.
-                        </ProjectCard>
-                    </div>
-                </Reveal>
-
-                {/* Writing */}
-                <Reveal className="mt-16">
-                    <SectionLabel>Research &amp; Writing</SectionLabel>
-                    <blockquote className="mt-3 border-l-2 border-gray-900 pl-4 text-[15px] italic leading-relaxed text-gray-700 dark:border-neutral-100 dark:text-neutral-300">
-                        &ldquo;I didn&rsquo;t just love data &mdash; I loved understanding what was happening
-                        underneath it.&rdquo;
-                    </blockquote>
-                    <p className={`mt-4 ${BODY}`}>
-                        I write about ML papers, experiments, and things I build on{' '}
-                        <a href={BLOG_URL} target="_blank" rel="noreferrer" className={LINK}>
-                            neural.y
-                        </a>
-                        :
-                    </p>
-                    <ol className={`mt-4 space-y-2 ${BODY}`}>
-                        {writing.map((w, i) => (
-                            <li key={w.title} className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                                <span className="text-gray-400 dark:text-neutral-500">{i + 1}.</span>
-                                <span>
-                                    <span className="font-semibold text-gray-900 dark:text-neutral-100">{w.title}</span>
-                                    <span className="text-gray-500 dark:text-neutral-400"> — {w.tag}</span>
-                                </span>
-                                {w.status ? (
-                                    <span className="rounded-md bg-gray-100 px-1.5 py-0.5 text-[11px] font-medium text-gray-600 dark:bg-neutral-800 dark:text-neutral-300">
-                                        {w.status}
-                                    </span>
-                                ) : null}
+                    <SectionLabel>Experience</SectionLabel>
+                    <ul className="mt-4 divide-y divide-gray-100 dark:divide-neutral-800">
+                        {experience.map((e) => (
+                            <li key={`${e.org}-${e.role}`} className="flex gap-4 py-4 first:pt-0 last:pb-0">
+                                <a
+                                    href={e.href}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-neutral-700"
+                                >
+                                    <img src={e.logo} alt={`${e.org} logo`} loading="lazy" className="h-full w-full object-cover" />
+                                </a>
+                                <div className="min-w-0 flex-1">
+                                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+                                        <p className="text-[15px] font-semibold text-gray-900 dark:text-neutral-100">{e.org}</p>
+                                        <p className="text-xs text-gray-500 dark:text-neutral-400">{e.period}</p>
+                                    </div>
+                                    <p className="text-sm font-medium text-gray-700 dark:text-neutral-300">{e.role}</p>
+                                    <p className="mt-1 text-sm leading-relaxed text-gray-600 dark:text-neutral-400">{e.detail}</p>
+                                </div>
                             </li>
                         ))}
-                    </ol>
-                    <a
-                        href={BLOG_URL}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-gray-900 hover:text-gray-500 dark:text-neutral-100 dark:hover:text-neutral-400"
-                    >
-                        Read all on neural.y &rarr;
-                    </a>
-
-                    {/* <p className="mt-5 border-l-2 border-gray-900 pl-3 text-sm text-gray-600 dark:border-neutral-100 dark:text-neutral-400">
-                        <span className="font-semibold text-gray-900 dark:text-neutral-100">From scratch:</span>{' '}
-                        two years working through the math and building models in raw NumPy — including a
-                        Transformer trained to 99.8% accuracy.
-                    </p> */}
+                    </ul>
                 </Reveal>
 
                 {/* Open Source */}
@@ -536,14 +370,21 @@ const About = () => {
                     <ContributionHeatmap />
 
                     <ul className="mt-6 flex flex-col gap-2">
-                        {openSourceContributions.flatMap((org) =>
-                            org.items.map((item) => (
+                        {openSourceContributions
+                            .flatMap((org) => org.items.map((item) => ({ org, item })))
+                            // Featured contributions (e.g. major PRs) go first.
+                            .sort((a, b) => Number(Boolean(b.item.featured)) - Number(Boolean(a.item.featured)))
+                            .map(({ org, item }) => (
                                 <li key={item.id}>
                                     <a
                                         href={item.href}
                                         target="_blank"
                                         rel="noreferrer"
-                                        className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border border-gray-200 p-3 transition-colors hover:border-gray-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-500 dark:border-neutral-700 dark:hover:border-neutral-500"
+                                        className={`flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border p-3 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-500 ${
+                                            item.featured
+                                                ? 'border-gray-900 bg-gray-50 hover:bg-gray-100 dark:border-neutral-300 dark:bg-neutral-900 dark:hover:bg-neutral-800'
+                                                : 'border-gray-200 hover:border-gray-400 dark:border-neutral-700 dark:hover:border-neutral-500'
+                                        }`}
                                     >
                                         {org.avatar ? (
                                             <img
@@ -572,13 +413,17 @@ const About = () => {
                                         >
                                             {item.kind} · {item.state.charAt(0).toUpperCase() + item.state.slice(1)}
                                         </span>
+                                        {item.featured ? (
+                                            <span className="shrink-0 rounded-md bg-gray-900 px-1.5 py-0.5 text-[11px] font-medium text-white dark:bg-neutral-100 dark:text-neutral-900">
+                                                ★ Major PR
+                                            </span>
+                                        ) : null}
                                         <span className="w-full text-sm leading-snug text-gray-600 dark:text-neutral-400 sm:w-auto sm:flex-1">
                                             {item.title}
                                         </span>
                                     </a>
                                 </li>
-                            ))
-                        )}
+                            ))}
                     </ul>
                 </Reveal>
 
@@ -601,7 +446,7 @@ const About = () => {
                 </Reveal>
 
                 {/* Get in touch */}
-                <Reveal className="mt-16">
+                {/* <Reveal className="mt-16">
                     <SectionLabel>Get in touch</SectionLabel>
                     <address className={`mt-3 not-italic ${BODY}`}>
                         <p className="flex flex-wrap items-center gap-1.5">
@@ -614,7 +459,7 @@ const About = () => {
                             </a>
                         </p>
                     </address>
-                </Reveal>
+                </Reveal> */}
             </main>
 
             {/* Footer */}
